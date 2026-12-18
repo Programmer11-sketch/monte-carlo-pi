@@ -7,7 +7,7 @@ import random as r
 st.title("Monte-Carlo-Berechnung von π")
 st.write("Man berechnet π mittels zufälliger Punkte im Quadrat")
 
-n = st.number_input("Anzahl der Zufallspunkte:", min_value=1, value=1000000)
+n = st.number_input("Anzahl der Zufallspunkte:", min_value=1, value=100000)
 
 if st.button("Berechnung starten"):
         zähler = 0
