@@ -7,19 +7,20 @@ import random as r
 st.title("Monte-Carlo-Berechnung von π")
 st.write("Man berechnet π mittels zufälliger Punkte im Quadrat")
 while True:
-    wahl = input("Wahl: ")
-    if wahl == "0":
+    wahl = st.selectbox("Was möchtest du tun?",["Berechnung starten","Beenden"])
+    if wahl == "Berechnung starten":
         break
     else:
         n = st.number_input("Anzahl der Zufallspunkte:", min_value=1, value=1000)
         zähler = 0
-        x = [r.uniform(0,1) for i in range(1,n+1)]
-        y = [r.uniform(0,1) for i in range(1,n+1)]
-        Beträge = [mt.sqrt(x[i]**2 + y[i]**2) for i in range(0,n)]
+        x = [r.uniform(0,1) for i in range(n)]
+        y = [r.uniform(0,1) for i in range(n)]
+        Beträge = [mt.sqrt(x[i]**2 + y[i]**2) for i in range(n)]
         for j in Beträge:
             if j > 1:
-                zähler = zähler + 1
-        print("π ≈ ",4*(1 - zähler / n))
+                zähler += 1
+        pi = 4*(1 - zähler / n)
+        st.write("π ≈ ", pi)
 
         xQ = [0, 1, 1, 0, 0]
         yQ = [0, 0, 1, 1, 0]
@@ -34,7 +35,9 @@ while True:
         plt.plot(xQ,yQ)
         plt.axis("equal")
         plt.grid()
+        
         st.pyplot(plt.gcf())
+        plt.close()
 
         
                 
